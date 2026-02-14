@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Untukmu</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           RESET & VARIABLES
+           ========================================= */
+        :root {
+            --color-bg: #fffaf0;       /* Cream */
+            --color-pink-light: #ffe6e6;
+            --color-pink-soft: #ffcfd2;
+            --color-text: #5d4037;     /* Soft Brown */
+            --color-accent: #e57373;
+            --font-elegant: 'Playfair Display', serif;
+            --font-mono: 'Roboto Mono', monospace;
+            --font-body: 'Lato', sans-serif;
+            --transition-speed: 0.8s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            overflow: hidden; /* Mencegah scroll */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Background Gradient Animation */
+            background: linear-gradient(135deg, #fffaf0, #ffe6e6, #fff5f5);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Background (Subtle) */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.3);
+            font-size: 1.5rem;
+            animation: floatUp 10s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* =========================================
+           MAIN CONTAINER & UTILITIES
+           ========================================= */
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+            transform: scale(0.95);
+            padding: 20px;
+        }
+
+        .scene.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        .scene.hidden {
+            opacity: 0;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-elegant);
+            margin-bottom: 1rem;
+        }
+
+        .text-elegant {
+            font-family: var(--font-elegant);
+            font-size: 2rem;
+            line-height: 1.4;
+        }
+
+        .text-mono {
+            font-family: var(--font-mono);
+        }
+
+        /* Buttons */
+        .btn {
+            margin-top: 2rem;
+            padding: 12px 30px;
+            font-family: var(--font-elegant);
+            font-size: 1.1rem;
+            background: white;
+            color: var(--color-accent);
+            border: 1px solid var(--color-accent);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(229, 115, 115, 0.2);
+            outline: none;
+        }
+
+        .btn:hover {
+            background: var(--color-accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 115, 115, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 100;
+        }
+        #toast.show {
+            opacity: 1;
+        }
+
+        /* =========================================
+           SPECIFIC SCENE STYLES
+           ========================================= */
+        
+        /* 1. Gift */
+        .gift-emoji {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+        .gift-emoji:hover {
+            transform: scale(1.1);
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 3. Calendar */
+        .calendar-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .cal-day {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .cal-day.checked {
+            color: #4caf50; /* Green for checkmark */
+            font-weight: bold;
+            transform: scale(1.2);
+        }
+
+        .cal-header {
+            font-weight: bold;
+            color: var(--color-accent);
+            margin-bottom: 5px;
+        }
+
+        /* Live Counter Style */
+        .live-counter {
+            margin-top: 20px;
+            font-family: var(--font-elegant);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            font-weight: bold;
+            opacity: 0; /* Hidden initially */
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+        .live-counter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 7. Result */
+        .result-box {
+            animation: scaleIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            max-width: 80%;
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 9. Typing */
+        .typing-container {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-body); /* Menggunakan body font agar lebih mudah dibaca untuk teks panjang */
+            font-size: 1.1rem;
+            color: var(--color-text);
+            white-space: pre-wrap; /* Preserve formatting */
+            line-height: 1.6;
+            max-width: 800px;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: var(--color-text);
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* 11. Pydroid Code */
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Roboto Mono', monospace;
+            margin: 20px 0;
+            position: relative;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            white-space: pre; /* Agar indentasi kode python terjaga */
+            overflow-x: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .gift-emoji { font-size: 4rem; }
+            .text-elegant { font-size: 1.5rem; }
+            .cal-day { width: 25px; height: 25px; font-size: 0.8rem; }
+            .calendar-grid { gap: 5px; }
+            .btn { width: 100%; max-width: 250px; }
+            .btn-group { flex-direction: column; width: 100%; max-width: 250px; }
+            .live-counter { font-size: 1.2rem; }
+            .typing-container { font-size: 1rem; padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div id="bg-container"></div>
+
+    <!-- Main Application Container -->
+    <main id="app">
+        
+        <!-- 1️⃣ HALAMAN AWAL -->
+        <section id="scene-gift" class="scene active">
+            <div class="gift-emoji" id="gift-btn">🎁</div>
+            <p style="margin-top: 20px; font-family: var(--font-elegant); letter-spacing: 1px;">Nayla, ada kado spesial untukmu</p>
+        </section>
+
+        <!-- 2️⃣ PESAN PEMBUKA -->
+        <section id="scene-intro" class="scene">
+            <h2 class="text-elegant">✨ Selamat datang</h2>
+            <p style="margin-top: 10px;">Kita hitung sesuatu yang spesial dulu ya...</p>
+        </section>
+
+        <!-- 3️⃣ KALENDER (Shared container for Jan/Feb) -->
+        <section id="scene-calendar" class="scene">
+            <div class="calendar-container">
+                <h2 id="calendar-title" class="text-elegant">JANUARI</h2>
+                <div class="calendar-grid text-mono" id="calendar-grid">
+                    <!-- Headers: M S S R K J S -->
+                    <div class="cal-header">M</div>
+                    <div class="cal-header">S</div>
+                    <div class="cal-header">S</div>
+                    <div class="cal-header">R</div>
+                    <div class="cal-header">K</div>
+                    <div class="cal-header">J</div>
+                    <div class="cal-header">S</div>
+                    <!-- Days will be injected here via JS -->
+                </div>
+                
+                <!-- Live Counter -->
+                <div id="live-counter" class="live-counter">
+                    Hari ke-: <span id="counter-val">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7️⃣ HASIL AKHIR -->
+        <section id="scene-result" class="scene">
+            <div class="result-box">
+                <h2 class="text-elegant" style="font-size: 2rem; font-weight: bold; color: var(--color-accent); line-height: 1.5;">
+                    Udah 42 hari kita kenal nihh, semoga langgeng ya....
+                </h2>
+            </div>
+        </section>
+
+        <!-- 8️⃣ TOMBOL BUKA PESAN -->
+        <section id="scene-open-msg" class="scene">
+            <button id="btn-open-msg" class="btn">💌 Buka Pesan</button>
+        </section>
+
+        <!-- 9️⃣ TYPING EFFECT -->
+        <section id="scene-typing" class="scene">
+            <div class="typing-container">
+                <span id="typing-text"></span><span class="cursor"></span>
+            </div>
+            <button id="btn-typing-next" class="btn hidden" style="margin-top: 30px;">➜ Lanjut</button>
+        </section>
+
+        <!-- 🔟 PERTANYAAN PYDROID3 -->
+        <section id="scene-question" class="scene">
+            <h2 class="text-elegant" style="margin-bottom: 2rem;">kamu masih pake pydroid3?</h2>
+            <div class="btn-group">
+                <button id="btn-py-yes" class="btn">[ ya ]</button>
+                <button id="btn-py-no" class="btn">[ tidak ]</button>
+            </div>
+        </section>
+
+        <!-- 1️⃣1️⃣ JAWABAN YA -->
+        <section id="scene-py-yes" class="scene">
+            <h2 class="text-elegant">Baguss...</h2>
+            <p style="margin-top: 10px;">Coba masukin kode ini di pydroid3 mu:</p>
+            
+            <div class="code-block">import base64
+
+encoded_script = "aW1wb3J0IHRpbWUKCnRleHQgPSAiSSBMb3ZlIFlvdSwgTmF5bGEg4p2k77iPIgoKZm9yIGkgaW4gcmFuZ2UoMSwgNTYpOgogICAgcHJpbnQoZiJ7aX0uIHt0ZXh0fSIpCiAgICB0aW1lLnNsZWVwKDAuNSkK"
+
+exec(base64.b64decode(encoded_script).decode())</div>
+
+            <p>Udah selesaii</p>
+            <p style="margin-bottom: 20px;">Makasih ya udah nyisain waktu buat hal ginian.</p>
+
+            <button id="btn-copy" class="btn btn-small">📋 Copy Code</button>
+        </section>
+
+        <!-- 1️⃣2️⃣ JAWABAN TIDAK -->
+        <section id="scene-py-no" class="scene">
+            <h2 class="text-elegant">Perjalanan mu sudah selesai.</h2>
+            <p style="margin-top: 20px;">Makasih udah nyisain waktu buat hal ginian.</p>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast">Copied!</div>
+
+    <script>
+        /**
+         * CLASS: AppState
+         * Manages state, transitions, and logic without external frameworks.
+         */
+        class RomanticApp {
+            constructor() {
+                // State
+                this.currentScene = 'scene-gift';
+                this.dayCount = 0; // For live counter
+                
+                // DOM Elements Cache
+                this.scenes = document.querySelectorAll('.scene');
+                this.bgContainer = document.getElementById('bg-container');
+                this.counterEl = document.getElementById('counter-val');
+                this.liveCounterContainer = document.getElementById('live-counter');
+                
+                // Initialization
+                this.initBackground();
+                this.bindEvents();
+            }
+
+            // ============================
+            // BACKGROUND ANIMATION
+            // ============================
+            initBackground() {
+                const heartCount = 15;
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('bg-heart');
+                    heart.innerText = '❤';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 5 + 10) + 's';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    this.bgContainer.appendChild(heart);
+                }
+            }
+
+            // ============================
+            // NAVIGATION / TRANSITION
+            // ============================
+            async switchScene(sceneId) {
+                const currentEl = document.getElementById(this.currentScene);
+                const nextEl = document.getElementById(sceneId);
+
+                if (!nextEl) return;
+
+                // Fade out current
+                currentEl.classList.remove('active');
+                currentEl.classList.add('hidden');
+
+                // Wait for transition
+                await this.wait(800);
+
+                // Hide current completely from flow (optional, keeping it in DOM for state)
+                // Show next
+                nextEl.classList.remove('hidden');
+                
+                // Small delay to allow display change to register before adding opacity class
+                requestAnimationFrame(() => {
+                    nextEl.classList.add('active');
+                });
+
+                this.currentScene = sceneId;
+            }
+
+            // ============================
+            // EVENT BINDING
+            // ============================
+            bindEvents() {
+                // 1. Gift Click
+                document.getElementById('gift-btn').addEventListener('click', () => {
+                    this.switchScene('scene-intro');
+                    // Auto proceed to calendar after intro
+                    setTimeout(() => {
+                        this.startJanuarySequence();
+                    }, 3000);
+                });
+
+                // 8. Buka Pesan
+                document.getElementById('btn-open-msg').addEventListener('click', () => {
+                    this.switchScene('scene-typing');
+                    this.startTypingEffect();
+                });
+
+                // 9. Lanjut Typing
+                document.getElementById('btn-typing-next').addEventListener('click', () => {
+                    this.switchScene('scene-question');
+                });
+
+                // 10. Pydroid Question
+                document.getElementById('btn-py-yes').addEventListener('click', () => {
+                    this.switchScene('scene-py-yes');
+                });
+                document.getElementById('btn-py-no').addEventListener('click', () => {
+                    this.switchScene('scene-py-no');
+                });
+
+                // Copy Code
+                document.getElementById('btn-copy').addEventListener('click', () => {
+                    const codeToCopy = `import base64
+
+encoded_script = "aW1wb3J0IHRpbWUKCnRleHQgPSAiSSBMb3ZlIFlvdSwgTmF5bGEg4p2k77iPIgoKZm9yIGkgaW4gcmFuZ2UoMSwgNTYpOgogICAgcHJpbnQoZiJ7aX0uIHt0ZXh0fSIpCiAgICB0aW1lLnNsZWVwKDAuNSkK"
+
+exec(base64.b64decode(encoded_script).decode())`;
+                    
+                    navigator.clipboard.writeText(codeToCopy);
+                    this.showToast();
+                });
+            }
+
+            showToast() {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            }
+
+            // ============================
+            // LOGIC: CALENDAR & ANIMATION
+            // ============================
+            
+            // Helper to create delay
+            wait(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+
+            // Setup Calendar Grid
+            renderCalendarGrid(monthName, totalDays, startOffset = 0) {
+                const title = document.getElementById('calendar-title');
+                const grid = document.getElementById('calendar-grid');
+                
+                title.innerText = monthName.toUpperCase();
+                
+                // Clear existing days (keep headers 0-6)
+                while (grid.children.length > 7) {
+                    grid.removeChild(grid.lastChild);
+                }
+
+                // Add empty slots for offset
+                for(let i = 0; i < startOffset; i++) {
+                    const empty = document.createElement('div');
+                    empty.classList.add('cal-day');
+                    grid.appendChild(empty);
+                }
+
+                // Add actual days
+                for (let i = 1; i <= totalDays; i++) {
+                    const el = document.createElement('div');
+                    el.classList.add('cal-day');
+                    el.id = `day-${i}`;
+                    el.innerText = i;
+                    grid.appendChild(el);
+                }
+            }
+
+            async startJanuarySequence() {
+                // Reset counter
+                this.dayCount = 0;
+                this.counterEl.innerText = '0';
+                
+                await this.switchScene('scene-calendar');
+                
+                // OFFSET JANUARI:
+                // Header: M S S R K J S
+                // Index : 0 1 2 3 4 5 6
+                // K (Kamis) ada di index 4. Jadi offset 4.
+                this.renderCalendarGrid('Januari', 31, 4);
+                
+                // Show live counter
+                this.liveCounterContainer.classList.add('visible');
+
+                // Animate Days 4-31
+                for (let i = 4; i <= 31; i++) {
+                    await this.wait(500); // 0.5s delay
+                    const dayEl = document.getElementById(`day-${i}`);
+                    if (dayEl) {
+                        dayEl.innerText = '✅';
+                        dayEl.classList.add('checked');
+                        
+                        // Increment and update counter
+                        this.dayCount++;
+                        this.counterEl.innerText = this.dayCount;
+                    }
+                }
+
+                // Transition to February
+                await this.wait(500);
+                document.getElementById('scene-calendar').classList.remove('active');
+                document.getElementById('scene-calendar').classList.add('hidden');
+                
+                await this.wait(800);
+                
+                // OFFSET FEBRUARI:
+                // Header: M S S R K J S
+                // Index : 0 1 2 3 4 5 6
+                // M (Minggu) ada di index 0. Jadi offset 0.
+                this.renderCalendarGrid('Februari', 28, 0);
+                
+                document.getElementById('scene-calendar').classList.remove('hidden');
+                document.getElementById('scene-calendar').classList.add('active');
+
+                // Animate Days 1-14
+                for (let i = 1; i <= 14; i++) {
+                    await this.wait(500);
+                    const dayEl = document.getElementById(`day-${i}`);
+                    if (dayEl) {
+                        dayEl.innerText = '✅';
+                        dayEl.classList.add('checked');
+
+                        // Increment and update counter
+                        this.dayCount++;
+                        this.counterEl.innerText = this.dayCount;
+                    }
+                }
+
+                await this.wait(500);
+                this.showResult();
+            }
+
+            async showResult() {
+                await this.switchScene('scene-result');
+                
+                // Show button after a while
+                setTimeout(() => {
+                    this.switchScene('scene-open-msg');
+                }, 3000);
+            }
+
+            // ============================
+            // LOGIC: TYPING EFFECT
+            // ============================
+            async startTypingEffect() {
+                // === TEKS PANJANG DISINI ===
+                const text = "Selamat hari spesial untukmu, Nayla, ini udah hari ke 42 sejak kita kenal, dann puluhan ribu chat di room chat kita, makasih udah dateng ke anon ku waktu itu, aku harap kita gak lost contact sampe lulus nanti, seru banget pas kenal sama kamu, saling ngasih semangat, saling denger curhatan, kamu emang juaranya greenflag, kadang kalo slowresp itu pas udah on juga ngabarin abis ngapain, kadang kalo slowresp tiba tiba minta maaf padahal gak salah apapun, kamu itu istimewa di mata ku, makasih sudah datang ke hidup ku, kamu juga yang ngubah semangat ku, awalnya aku rada introvert gitu, sekarang ada kamu malah beranjak extrovert, aku harap selama kita kenal gak ada hal² yang membuat kita berantem sampe lost contact, dan aku pengen juga ini pertemuan mu dengan laki² yang kamu kenang sampe tua nanti, tiga kata terakhir \"I Love You\"";
+                // ===========================
+
+                const el = document.getElementById('typing-text');
+                const nextBtn = document.getElementById('btn-typing-next');
+                
+                el.innerText = '';
+                nextBtn.classList.add('hidden');
+
+                // Typing
+                for (let i = 0; i < text.length; i++) {
+                    el.innerText += text[i];
+                    await this.wait(100); // 0.1s delay
+                }
+
+                // Show button
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = new RomanticApp();
+        });
+
+    </script>
+</body>
+</html>
